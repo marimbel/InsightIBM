@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insight AI - Public Safety Dashboard</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0f172a;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Chat Section */
+        .chat-container {
+            width: 40%;
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        #chatbox {
+            height: 300px;
+            overflow-y: auto;
+            background: #020617;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 75%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 8px 12px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Map Section */
+        .map-container {
+            width: 60%;
+        }
+
+        #map {
+            height: 400px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Insight AI - Predictive Public Safety Dashboard</h1>
+
+<div class="container">
+
+    <!-- Chat -->
+    <div class="chat-container">
+        <h3>AI Assistant</h3>
+        <div id="chatbox"></div>
+
+        <input type="text" id="input" placeholder="Enter crime scenario..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <!-- Map -->
+    <div class="map-container">
+        <h3>Risk Map</h3>
+        <div id="map"></div>
+    </div>
+
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+/* ------------------ CHAT ------------------ */
+async function sendMessage() {
+    let input = document.getElementById("input").value;
+
+    document.getElementById("chatbox").innerHTML +=
+        "<p><b>You:</b> " + input + "</p>";
+
+    // Replace this with your backend later
+    let response = "Simulated Response: High Risk due to crime type and time.";
+
+    document.getElementById("chatbox").innerHTML +=
+        "<p><b>Insight AI:</b> " + response + "</p>";
+}
+
+/* ------------------ MAP ------------------ */
+var map = L.map('map').setView([41.8781, -87.6298], 11);
+
+// Tile layer
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+//Example crime data (replace later with real model output)
+var crimeData = [
+    { lat: 41.88, lng: -87.63, risk: "high" },
+    { lat: 41.87, lng: -87.65, risk: "medium" },
+    { lat: 41.89, lng: -87.60, risk: "low" }
+];
+
+// Color logic
+function getColor(risk) {
+    if (risk === "high") return "red";
+    if (risk === "medium") return "yellow";
+    return "green";
+}
+
+// Plot circles
+crimeData.forEach(point => {
+    L.circle([point.lat, point.lng], {
+        color: getColor(point.risk),
+        fillColor: getColor(point.risk),
+        fillOpacity: 0.5,
+        radius: 300
+    }).addTo(map);
+});
+</script>
+
+</body>
+</html>
